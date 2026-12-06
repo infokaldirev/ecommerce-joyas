@@ -124,6 +124,36 @@ export function buildWhatsAppOrderUrl({
   return `https://wa.me/${cleanPhone}?text=${text}`;
 }
 
+export function buildWhatsAppDirectProductUrl({
+  phone,
+  productName,
+  sku,
+  material,
+  selectedSize,
+  quantity = 1,
+  unitPriceBs,
+  branchName
+}) {
+  const cleanPhone = String(phone || '59170000000').replace(/[^\d]/g, '');
+  const totalBs = Number(unitPriceBs || 0) * Number(quantity || 1);
+  const lines = [
+    `Hola *Kaldirev Joyas* ✨, me interesa esta joya:`,
+    ``,
+    `*Joya:* ${productName}`,
+    sku ? `*Código:* ${sku}` : null,
+    material ? `*Material:* ${material}` : null,
+    selectedSize ? `*Talla / Medida:* ${selectedSize}` : null,
+    `*Cantidad:* ${quantity}`,
+    `*Precio:* ${formatBs(totalBs)}${quantity > 1 ? ` (${formatBs(unitPriceBs)} c/u)` : ''}`,
+    `*Ciudad:* ${branchName || 'Santa Cruz'}`,
+    ``,
+    `¿Me confirman disponibilidad para coordinar mi entrega o pago al recibir / QR?`
+  ].filter((line) => line !== null);
+
+  const text = encodeURIComponent(lines.join('\n'));
+  return `https://wa.me/${cleanPhone}?text=${text}`;
+}
+
 export const ORDER_STATUS_META = {
   pendiente: { label: 'Pendiente', color: '#B45309', bg: '#FEF3C7' },
   confirmado: { label: 'Confirmado', color: '#1D4ED8', bg: '#DBEAFE' },
